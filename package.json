@@ -1,0 +1,54 @@
+{
+  "name": "cypress-mcp",
+  "version": "0.1.0",
+  "description": "MCP server for Cypress — run tests, manage specs, snapshot pages, and automate browsers with AI",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "bin": {
+    "cypress-mcp": "dist/index.js"
+  },
+  "scripts": {
+    "build": "tsc",
+    "dev": "tsc --watch",
+    "start": "node dist/index.js",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:coverage": "vitest run --coverage",
+    "lint": "eslint src --ext .ts",
+    "prepublishOnly": "npm run build && npm run test"
+  },
+  "keywords": [
+    "cypress",
+    "mcp",
+    "model-context-protocol",
+    "testing",
+    "automation",
+    "ai",
+    "llm",
+    "e2e"
+  ],
+  "author": "Yashpreet Bathla",
+  "license": "MIT",
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.25.0",
+    "glob": "^11.0.0",
+    "playwright-core": "^1.50.0"
+  },
+  "peerDependencies": {
+    "cypress": ">=12.0.0"
+  },
+  "peerDependenciesMeta": {
+    "cypress": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "@vitest/coverage-v8": "^2.0.0",
+    "typescript": "^5.4.0",
+    "vitest": "^2.0.0"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
