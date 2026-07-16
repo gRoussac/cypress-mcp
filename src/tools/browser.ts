@@ -170,7 +170,7 @@ export const browserToolDefinitions = [
     },
   },
   {
-    name: "cypress_console_messages",
+    name: "cypress_console",
     description:
       "Return console messages from the automation browser. By default returns messages since the last navigation; set all=true for the full session.",
     inputSchema: {
@@ -435,7 +435,7 @@ export async function handleCloseBrowser(): Promise<ToolResult> {
   return { content: [{ type: "text", text: "Browser closed." }] };
 }
 
-export async function handleConsoleMessages(
+export async function handleConsole(
   args: Record<string, unknown>
 ): Promise<ToolResult> {
   const level = (args.level as ConsoleLevel | undefined) ?? "info";

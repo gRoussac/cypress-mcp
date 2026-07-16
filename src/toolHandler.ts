@@ -18,7 +18,7 @@ import {
   handleGetUrl,
   handleWaitFor,
   handleCloseBrowser,
-  handleConsoleMessages,
+  handleConsole,
 } from "./tools/browser.js";
 import type { ToolResult } from "./types.js";
 
@@ -64,8 +64,8 @@ export async function handleToolCall(
       return handleWaitFor(args);
     case "cypress_close_browser":
       return handleCloseBrowser();
-    case "cypress_console_messages":
-      return handleConsoleMessages(args);
+    case "cypress_console":
+      return handleConsole(args);
 
     default:
       return {
