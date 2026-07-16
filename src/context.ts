@@ -83,6 +83,17 @@ export function setHeadless(headless: boolean): void {
   currentConfig = { ...currentConfig, headless };
 }
 
+/** Chromium args: fixed en-US locale, maximized window, no restore/crash bubbles, no Translate UI. */
+const CHROMIUM_LAUNCH_ARGS = [
+  "--test-type",
+  "--lang=en-US",
+  "--accept-lang=en-US",
+  "--start-maximized",
+  "--hide-crash-restore-bubble",
+  "--disable-session-crashed-bubble",
+  "--disable-features=Translate,TranslateUI,TranslatePhraseCapture,AdaptiveButtonInTopToolbarGoogleTranslate,LanguageDetectionMaxLength",
+];
+
 async function launchBrowser(headless: boolean): Promise<Browser> {
   const browserType = currentConfig.browser ?? "chromium";
   const launchOptions = {
@@ -98,7 +109,10 @@ async function launchBrowser(headless: boolean): Promise<Browser> {
     case "webkit":
       return webkit.launch(launchOptions);
     default:
-      return chromium.launch(launchOptions);
+      return chromium.launch({
+        ...launchOptions,
+        args: CHROMIUM_LAUNCH_ARGS,
+      });
   }
 }
 
@@ -136,7 +150,9 @@ export async function getPage(options: GetPageOptions = {}): Promise<Page> {
 
   if (!context) {
     context = await browser.newContext({
-      viewport: { width: 1280, height: 720 },
+      // null = use the real window size (pairs with --start-maximized)
+      viewport: null,
+      locale: "en-US",
     });
   }
 
@@ -155,10 +171,12 @@ export function getConsoleMessages(options: {
   all?: boolean;
 }): CapturedConsoleMessage[] {
   const level = options.level ?? "info";
-  const source = options.all ? sessionConsoleMessages : navigationConsoleMessages;
+  const source = options.all
+    ? sessionConsoleMessages
+    : navigationConsoleMessages;
   const maxRank = LEVEL_RANK[level];
   return source.filter(
-    (m) => LEVEL_RANK[mapConsoleTypeToLevel(m.type)] <= maxRank
+    (m) => LEVEL_RANK[mapConsoleTypeToLevel(m.type)] <= maxRank,
   );
 }
 
